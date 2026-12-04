@@ -8,8 +8,14 @@
         },
         "Programs/Aufgabe3/Aufgabe3": {
             "activeTargetType": "ITSboard"
+        },
+        "Programs/Aufgabe_3/Aufgabe_3": {
+            "activeTargetType": "ITSboard"
+        },
+        "Programs/Aufgabe4/Aufgabe4": {
+            "activeTargetType": "ITSboard"
         }
     },
-    "activeSolution": "../Programs/Aufgabe3/Aufgabe3.csolution.yml",
+    "activeSolution": "../Programs/Aufgabe4/Aufgabe4.csolution.yml",
     "activeTarget": "ITSboard"
 }

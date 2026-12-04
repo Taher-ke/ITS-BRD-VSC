@@ -81,7 +81,7 @@ static int absolute_run(int32_t count) {
       RETURN_ON_ERROR(ct_lookup(color_idx, &rgb));
       lh_put_run(x, 1, rgb);
       x++;
-   }
+   }  
    if (0 != (count & 1)) {
       int pad;
       RETURN_ON_ERROR(read_byte(&pad)); /* Fuellbyte ueberlesen */

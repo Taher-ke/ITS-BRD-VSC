@@ -25,17 +25,10 @@
         },
         {
             "label": "CMSIS Erase",
-            "type": "shell",
+            "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Aufgabe3",
-                "shell": {
-                    "executable": "cmd.exe",
-                    "args": [
-                        "/d",
-                        "/c"
-                    ]
-                }
+                "cwd": "${workspaceFolder}/Programs/Aufgabe4"
             },
             "args": [
                 "erase",
@@ -49,17 +42,10 @@
         },
         {
             "label": "CMSIS Load",
-            "type": "shell",
+            "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Aufgabe3",
-                "shell": {
-                    "executable": "cmd.exe",
-                    "args": [
-                        "/d",
-                        "/c"
-                    ]
-                }
+                "cwd": "${workspaceFolder}/Programs/Aufgabe4"
             },
             "args": [
                 "load",
@@ -72,17 +58,10 @@
         },
         {
             "label": "CMSIS Run",
-            "type": "shell",
+            "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Aufgabe3",
-                "shell": {
-                    "executable": "cmd.exe",
-                    "args": [
-                        "/d",
-                        "/c"
-                    ]
-                }
+                "cwd": "${workspaceFolder}/Programs/Aufgabe4"
             },
             "args": [
                 "gdbserver",
@@ -112,7 +91,7 @@
             "type": "shell",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Aufgabe3",
+                "cwd": "${workspaceFolder}/Programs/Aufgabe4",
                 "shell": {
                     "executable": "cmd.exe",
                     "args": [
@@ -122,7 +101,9 @@
                 }
             },
             "args": [
-                "list",
+                "info",
+                "--probe",
+                "stlink:",
                 "--cbuild-run",
                 "${command:cmsis-csolution.getCbuildRunFile}"
             ],
