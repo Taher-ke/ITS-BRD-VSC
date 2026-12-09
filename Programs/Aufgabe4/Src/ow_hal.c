@@ -33,7 +33,7 @@ void ow_hal_init(void) {
    OW_PORT->OTYPER &= ~POWER_MASK;
    OW_PORT->PUPDR &= ~PUPDR_MASK(OW_PIN_POWER);
    OW_PORT->MODER = (OW_PORT->MODER & ~MODER_MASK(OW_PIN_POWER)) | MODER_OUTPUT(OW_PIN_POWER);
-
+   
    /* PD0: erst 1 ins ODR (= loslassen), dann Open-Drain, dann Ausgang.
       So entsteht beim Umschalten kein ungewollter Low-Puls auf dem Bus. */
    OW_PORT->BSRR = BSRR_SET(DATA_MASK);

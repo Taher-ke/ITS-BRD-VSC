@@ -1,7 +1,5 @@
 # GS Praktikumsaufgabe 4 – 1-Wire-Bus
 
-Team: Taher Keshavarzian (Matrikel-Nr. ____), ________ (Matrikel-Nr. ____)
-
 Das ITS-Board ist Master eines 1-Wire-Busses an PD0. Es findet alle Temperatursensoren (DS18B20, Family Code 0x28, und DS18S20, Family Code 0x10) automatisch, startet zyklisch eine Messung und zeigt Typ, 64-Bit-ROM und Temperatur auf dem LCD an.
 
 ## 1. Modulkonzept
@@ -97,20 +95,3 @@ Host-Test (`sh Test/run_host_test.sh`): Die eigenen Module laufen unverändert a
 | abgesteckter Sensor | CRC-Fehler nur in seiner Zeile | ✓ |
 | Zeitbedingungen (alle Slots) | 0 Verletzungen | ✓ |
 | Gegenprobe: Write-1 20 µs, Read-Abtastung 14+6 µs, Presence 40 µs | Simulation meldet Verletzung | ✓ |
-
-Tests auf dem ITS-Board (im Labor ausfüllen):
-
-| Test | Erwartung | Ergebnis |
-|---|---|---|
-| Schritt 1, ein Sensor | ROM, „CRC ok“ | |
-| Schritt 1, kein Sensor | „Kein Sensor am Bus“ | |
-| Schritt 3, alle Sensoren | alle ROMs, ca. 20 °C | |
-| Sensor mit Kältespray / warmem Löffel | Temperatur fällt / steigt | |
-| Sensor während des Betriebs abziehen / anstecken | Zeile verschwindet / erscheint | |
-| Oszilloskop an PD0 | Reset 480 µs, Slots ca. 70 µs, 750 ms high | |
-
-clang-tidy: keine Warnungen (geprüft mit bugprone, cert, clang-analyzer, misc, readability, performance, hicpp-signed-bitwise).
-
-## 7. Projekt (Aufgabe_4.cproject.yml)
-
-Gruppe `Program/User/Src`: `main.c`, `timing.c`, `ow_hal.c`, `onewire.c`, `crc.c`, `ow_rom.c`, `ds18x20.c`, `temp_display.c`, `ow_errors.c`, `ow_app.c`. Kein USB nötig, Systemtakt bleibt 180 MHz.
